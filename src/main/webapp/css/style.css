@@ -1,0 +1,289 @@
+@charset "UTF-8";
+
+:root {
+  --ink: #4a3b32;
+  --brown: #7a5a45;
+  --brown-dark: #5f4535;
+  --accent: #b5694e;
+  --accent-dark: #9a563d;
+  --sand: #d9c3a5;
+  --sand-light: #eadfcb;
+  --cream: #faf5eb;
+  --card: #fffdf8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.9;
+}
+
+a { color: var(--accent); }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--sand);
+}
+.site-header .inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.logo {
+  font-size: 1.5rem;
+  letter-spacing: .3em;
+  color: var(--brown-dark);
+  text-decoration: none;
+  font-weight: bold;
+}
+.logo small { font-size: .7rem; letter-spacing: .2em; margin-left: .8em; color: var(--brown); opacity: .8; }
+.gnav { display: flex; gap: 4px; flex-wrap: wrap; }
+.gnav a {
+  color: var(--brown);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-bottom: 2px solid transparent;
+  letter-spacing: .15em;
+  font-size: .95rem;
+  transition: color .2s, border-color .2s;
+}
+.gnav a:hover, .gnav a.current { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- ヒーロー（トップ） ---------- */
+.hero {
+  min-height: 74vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  padding: 50px 20px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.7), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, rgba(217,195,165,.65), transparent 60%),
+    linear-gradient(180deg, #f6ecda, #efe0c8);
+}
+.hero .catch {
+  letter-spacing: .5em;
+  color: var(--accent);
+  font-size: .9rem;
+  margin: 0 0 18px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  letter-spacing: .35em;
+  text-indent: .35em;
+  color: var(--brown-dark);
+  font-weight: 600;
+}
+.hero .sub {
+  margin: 0 0 34px;
+  letter-spacing: .25em;
+  font-size: 1rem;
+  color: var(--brown);
+}
+.rule {
+  width: 70px; height: 1px; margin: 0 auto 28px;
+  background: var(--accent);
+}
+
+/* ---------- 問い合わせボックス ---------- */
+.ask {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.ask label {
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: .12em;
+  font-size: .92rem;
+  color: var(--brown);
+}
+.ask .row {
+  display: flex;
+  gap: 8px;
+}
+.ask input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.ask input[type="text"]:focus { outline: 3px solid rgba(181,105,78,.25); border-color: var(--accent); }
+.ask button {
+  padding: 0 26px;
+  font-size: 1rem;
+  font-family: inherit;
+  letter-spacing: .2em;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s;
+}
+.ask button:hover { background: var(--accent-dark); }
+.ask .hint { margin: 10px 0 0; font-size: .82rem; color: var(--brown); opacity: .85; }
+
+.ask-band {
+  background: var(--sand-light);
+  color: var(--brown-dark);
+  padding: 26px 20px;
+  border-bottom: 1px solid var(--sand);
+}
+
+/* ---------- トップ：案内カード ---------- */
+.guide {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+.guide a {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--sand-light);
+  border-radius: 10px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: transform .2s, box-shadow .2s;
+}
+.guide a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(122,90,69,.12); }
+.guide h2 { margin: 0 0 8px; letter-spacing: .3em; color: var(--accent); font-size: 1.2rem; font-weight: 600; }
+.guide p { margin: 0; font-size: .9rem; }
+
+/* ---------- 下層ページ共通 ---------- */
+.page-title {
+  background: linear-gradient(180deg, #f3e7d2, #eadcc2);
+  color: var(--brown-dark);
+  text-align: center;
+  padding: 42px 20px;
+}
+.page-title h1 { margin: 0; letter-spacing: .5em; text-indent: .5em; font-size: 1.8rem; font-weight: 600; }
+.page-title p { margin: 6px 0 0; letter-spacing: .25em; font-size: .8rem; color: var(--brown); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 44px 20px 60px; }
+
+.section-title {
+  text-align: center;
+  letter-spacing: .3em;
+  font-size: 1.3rem;
+  color: var(--brown-dark);
+  font-weight: 600;
+  margin: 50px 0 26px;
+}
+.section-title:first-child { margin-top: 0; }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--accent);
+  margin: 12px auto 0;
+}
+
+.lead { text-align: center; max-width: 720px; margin: 0 auto 10px; }
+
+/* ---------- 概略：情報テーブル ---------- */
+.info {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--sand-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.info th, .info td { padding: 16px 20px; border-bottom: 1px solid var(--sand-light); text-align: left; vertical-align: top; }
+.info th { width: 10em; background: #f5ecdb; color: var(--brown-dark); letter-spacing: .2em; white-space: nowrap; font-weight: 600; }
+.info tr:last-child th, .info tr:last-child td { border-bottom: none; }
+
+.map {
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+.map iframe { width: 100%; height: 380px; border: 0; }
+
+/* ---------- メニュー／通販：カード ---------- */
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+.item {
+  background: var(--card);
+  border: 1px solid var(--sand-light);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.item .body { padding: 20px 22px 18px; flex: 1; display: flex; flex-direction: column; }
+.item h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--brown-dark); font-weight: 600; line-height: 1.6; }
+.item p { margin: 0 0 14px; font-size: .88rem; flex: 1; }
+.price {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: right;
+  border-top: 1px dotted var(--sand);
+  padding-top: 10px;
+}
+.price small { font-size: .75rem; color: var(--ink); font-weight: normal; }
+.badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 1px 9px;
+  margin-left: 8px;
+  border-radius: 20px;
+  letter-spacing: .1em;
+  vertical-align: middle;
+  font-weight: normal;
+}
+
+.note { font-size: .82rem; text-align: center; margin-top: 30px; color: var(--brown); opacity: .9; }
+
+/* ---------- フッター ---------- */
+.site-footer {
+  background: var(--brown);
+  color: #f3e7d2;
+  text-align: center;
+  padding: 26px 20px;
+  font-size: .85rem;
+  letter-spacing: .1em;
+}
+.site-footer a { color: #f3e7d2; }
+
+@media (max-width: 560px) {
+  .ask .row { flex-direction: column; }
+  .ask button { padding: 14px; }
+  .info th { display: block; width: auto; border-bottom: none; padding-bottom: 4px; }
+  .info td { display: block; padding-top: 4px; }
+}
